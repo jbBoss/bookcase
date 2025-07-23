@@ -1,0 +1,20 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @author %>
+
+<% if @author.books.any? %>
+  <h2>Books:</h2>
+  <ul>
+    <% @author.books.each do |book| %>
+      <li><%= link_to book.title, book_path(book) %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No books found.</p>
+<% end %>
+
+<div>
+  <%= link_to "Edit this author", edit_author_path(@author) %> |
+  <%= link_to "Back to authors", authors_path %> |
+  <%= button_to "Destroy this author", @author, method: :delete, data: { confirm: "Are you sure?" } %>
+</div>

@@ -1,0 +1,32 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Books" %>
+
+<h1>Books</h1>
+
+<%= paginate @books %>
+
+<%= form_with url: books_path, method: :get, local: true do %>
+  <div>
+    <%= label_tag :publisher_id, "Filter by Publisher" %>
+    <%= select_tag :publisher_id,
+          options_from_collection_for_select(Publisher.all, :id, :name, params[:publisher_id]),
+          include_blank: "All Publishers" %>
+    <%= submit_tag "Filter" %>
+  </div>
+<% end %>
+
+<div id="books">
+  <% if @books.any? %>
+    <% @books.each do |book| %>
+      <div class="book">
+        <%= render book %>
+        <p><%= link_to "Show this book", book %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p>No books found.</p>
+  <% end %>
+</div>
+
+<p><%= link_to "New book", new_book_path, class: "button" %></p>
