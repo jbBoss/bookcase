@@ -1,0 +1,313 @@
+/* General Body & Typography */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  margin: 0;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+p[style="color: green"] {
+  background-color: #e6ffed;
+  border: 1px solid #a3e9b4;
+  color: #1d7b37 !important;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+
+
+/* Author Search Form */
+.search-form {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-end;
+}
+
+.search-form div {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-form label {
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.search-form input[type="search"] {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  min-width: 220px;
+}
+
+/* Book Filter Form */
+form[action="/books"][method="get"] {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+form[action="/books"][method="get"] label {
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+form[action="/books"][method="get"] select {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  min-width: 220px;
+}
+
+
+/* --- Grid & Card Layouts --- */
+
+/* Main containers for authors and books */
+#authors,
+#books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Individual author and book cards */
+.author-entry,
+.book {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.author-entry:hover,
+.book:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.author-entry p {
+  margin: 0.5rem 0;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book p:last-child {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+div[id^="book_"] p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+
+
+div[id^="author_"] {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* List of books on author show page */
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 2rem;
+}
+
+ul li {
+  background-color: #fafafa;
+  padding: 0.75rem 1rem;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+
+
+/* General Button & Link Styling */
+.button,
+input[type="submit"] {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background-color: #28a745; /* Green for "New" or "Create" */
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.button:hover,
+input[type="submit"]:hover {
+  background-color: #218838;
+  color: white;
+  text-decoration: none;
+}
+
+/* Form-specific button colors */
+.search-form input[type="submit"],
+form[action="/books"][method="get"] input[type="submit"] {
+  background-color: #007bff; /* Blue for search/filter */
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.search-form input[type="submit"]:hover,
+form[action="/books"][method="get"] input[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* Action links container on show pages */
+.show-page-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+}
+
+/* "Destroy" button */
+form.button_to {
+  display: inline;
+}
+
+form.button_to input[type="submit"] {
+  background-color: #dc3545; /* Red for destructive action */
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+form.button_to input[type="submit"]:hover {
+  background-color: #c82333;
+}
+
+
+/* --- Pagination --- */
+
+.pagination {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination a,
+.pagination span {
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: #007bff;
+}
+
+.pagination a:hover {
+  background-color: #f0f0f0;
+  border-color: #ccc;
+  text-decoration: none;
+}
+
+.pagination .current {
+  font-weight: bold;
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+div[id^="publisher_"] {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+div[id^="publisher_"]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Link inside the publisher card */
+div[id^="publisher_"] + p {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+/* --- Shared Button Styling --- */
+
+/* Ensure the "New publisher" link looks like a button */
+a[href$="/publishers/new"] {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background-color: #28a745; /* Green for "New" or "Create" */
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease-in-out;
+}
+
+a[href$="/publishers/new"]:hover {
+  background-color: #218838;
+  color: white;
+  text-decoration: none;
+}

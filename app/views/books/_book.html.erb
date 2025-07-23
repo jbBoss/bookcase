@@ -16,12 +16,11 @@
 
   <p>
     <strong>Author:</strong>
-    <%= book.author_id %>
+    <%= link_to book.author.name, author_path(book.author) %>
   </p>
 
   <p>
     <strong>Publisher:</strong>
-    <%= book.publisher_id %>
+    <%= link_to book.publisher.name, publisher_path(book.publisher) %>
   </p>
-
 </div>

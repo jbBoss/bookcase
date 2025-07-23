@@ -27,16 +27,17 @@
   </head>
 
   <body>
-    <div class="container mt-4">
-      <%= yield %>
-    </div>
-
-    <nav class="mt-4">
+   <nav class="mt-5">
       <%= link_to "Home", root_path, class: "me-3" %>
       <%= link_to "About", about_path, class: "me-3" %>
       <%= link_to "Books", books_path, class: "me-3" %>
       <%= link_to "Authors", authors_path, class: "me-3" %>
       <%= link_to "Publishers", publishers_path %>
     </nav>
+    <div class="container mt-4">
+      <%= yield %>
+    </div>
+
+
   </body>
 </html>

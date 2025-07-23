@@ -11,7 +11,7 @@
 
   <%= f.submit "Search" %>
 <% end %>
-
+<br>
 <div id="authors">
   <% if @paginated_authors.any? %>
     <% @paginated_authors.each do |author| %>
@@ -23,12 +23,14 @@
       </div>
     <% end %>
 
-    <%= paginate @paginated_authors %>
   <% else %>
     <p>No authors found.</p>
   <% end %>
+
+
 </div>
 
 <p>
   <%= link_to "New author", new_author_path, class: "button" %>
 </p>
+<%= paginate @paginated_authors %>
